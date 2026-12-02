@@ -227,7 +227,7 @@ public class DragonCodexScreen extends Screen {
 	private int section(GuiGraphicsExtractor graphics, String part, DragonElement kind, int x, int y) {
 		graphics.text(this.font, Component.translatable("codex.wonderrealms." + part), x, y, HEADING, false);
 		String key = "codex.wonderrealms." + kind.id + "." + switch (part) {
-			case "lives" -> "home";
+			case "lives" -> kind == DragonElement.ENDER && !this.pages().hasSeen(kind) ? "secret" : "home"; // a secret until it's found
 			case "eats" -> "food";
 			default -> part;
 		};

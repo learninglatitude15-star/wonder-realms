@@ -12,6 +12,8 @@
 		"defaultRequire": 1
 	},
 	"client": [
-		"client.MultiPlayerGameModeMixin"
+		"client.MultiPlayerGameModeMixin",
+		"client.WinScreenAccessor",
+		"client.WinScreenMixin"
 	]
 }

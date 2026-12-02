@@ -1,4 +1,6 @@
-# Wonder Realms
+# Dragons and Airships
+
+*(Formerly Wonder Realms.)*
 
 A Fabric mod for Minecraft 26.3 (needs Fabric API and GeckoLib 5.5.6 or newer) with four adventures in one:
 
@@ -11,6 +13,11 @@ A Fabric mod for Minecraft 26.3 (needs Fabric API and GeckoLib 5.5.6 or newer) w
   endless sea of clouds.
 
 ## What's new in 2.2
+
+- **A new name**: the mod is now called **Dragons and Airships**. (Its insides keep their old name, so every world, dragon
+  and egg carries on exactly as before.)
+- **The Ender dragon is a secret**: no tooltip or book gives it away any more. Beat the game, and once the End Poem is
+  over, the dragon has a message for you.
 
 - **Dragon breeding**: feed two of your grown dragons their favourite food and they lay an egg together.
 - **Ten hybrid dragons**, bred and never found wild: the right two kinds now and then lay a hybrid's egg. Steam
@@ -186,8 +193,7 @@ An Earth dragon only digs when you're riding it and aiming its breath, so it nev
 
 Fire breath never sets your blocks alight, and storm lightning never starts fires.
 
-There's a twelfth, secret kind: feed the End's **Dragon Egg** chorus fruit and it may hatch an **Ender Dragon**,
-whose breath lifts targets off their feet.
+There's a twelfth kind too, and it's a secret. Beat the game, and the dragon will tell you how to find it.
 
 **Getting an egg.** Wild dragons guard roosts on sky islands. Defeat one and it drops its egg. A tamed, grown
 dragon also lays an egg every two or three in-game days.
@@ -450,7 +456,7 @@ height.
 
 ## Advancements
 
-The **Wonder Realms** tab tracks these:
+The **Dragons and Airships** tab tracks these:
 
 - **Tiny Worlds**: shrinking, dewdrops, trading, carving and gem-crafting with pixels, defeating a bug while tiny,
   shrinking mobs (and a creeper), sculpting at full size with a chisel, riding a beetle, flying a dragonfly, and

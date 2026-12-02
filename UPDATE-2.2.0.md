@@ -1,7 +1,13 @@
-# Wonder Realms 2.2.0: Dragon Lords
+# Dragons and Airships 2.2.0: Dragon Lords
 
-Breed your dragons (and hatch ten brand-new hybrids), keep a Dragon Codex that fills itself in, explore the ruins of
-the Sky Kingdom, and climb the Storm Spire to face the last foe of the Overcloud: the Sky Wyrm.
+Wonder Realms has a new name, **Dragons and Airships**! Breed your dragons (and hatch ten brand-new hybrids), keep a
+Dragon Codex that fills itself in, explore the ruins of the Sky Kingdom, and climb the Storm Spire to face the last foe
+of the Overcloud: the Sky Wyrm. And the Ender dragon is now a secret...
+
+## 🐉 A new name
+
+Wonder Realms is now called **Dragons and Airships**. Only the name you see has changed: inside it's the same mod, so
+every world, dragon, egg and airship carries on exactly as before, and nothing needs converting.
 
 ## 🥚 Dragon breeding
 
@@ -72,6 +78,15 @@ from the storm.
 - **The Wyrm Crown**: wear it, and **wild dragons treat you as their leader**. They never attack you, and they tame as
   easily as hatchlings. (The Elder Dragon bows to nobody.)
 - Use a **Wyrm Scale** on a dark altar to wake the Wyrm for another fight.
+
+## 🤫 The Ender dragon is a secret
+
+How to get an Ender dragon of your own is now a secret. Nothing gives it away any more: the End's **Dragon Egg** no
+longer drops a hint in its tooltip, the **Dragon Codex** keeps the Ender dragon's page a secret until you've seen one,
+and the advancement for hatching one stays hidden until you earn it.
+
+The only clue comes at the very end. **Beat the game**, and when the End Poem is over, *the dragon has a message for
+you*. Listen to it.
 
 ## 🏆 New advancements
 

@@ -167,6 +167,7 @@ TEXT = {
     "codex.wonderrealms.hybrids": "Hybrids",
     "codex.wonderrealms.contents": "Contents",
     "codex.wonderrealms.unknown": "???",
+    "codex.wonderrealms.ender.secret": "A secret. Beat the game, and the dragon will tell you.",
     "codex.wonderrealms.not_found": "You haven't met one yet. Find one, with this codex in your pack, and its page fills in.",
     "codex.wonderrealms.breeding": "Feed two of your grown dragons their favourite food and they lay an egg together. "
                                    "The right two kinds now and then lay a hybrid's egg!",

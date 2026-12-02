@@ -136,6 +136,8 @@ TEXT = {
     "power.wonderrealms.wraith": "Soul Drain!",
     "power.wonderrealms.bramble": "Thorn Snare!",
     "power.wonderrealms.nectar": "Healing Bloom!",
+    "credits.wonderrealms.dragon_intro": "The dragon has a message for you:",
+    "credits.wonderrealms.dragon_riddle": "\"In the end the dragon speaks: it needs a fruit that no-one eats.\"",
     "message.wonderrealms.wyrm_rises": "The storm breaks open, and the Sky Wyrm rises from it!",
     "message.wonderrealms.wyrm_defeated": "The Sky Wyrm falls, and the storm round the spire goes quiet.",
     "message.wonderrealms.altar_wakes": "The altar crackles back to life. The Wyrm will come again.",
@@ -181,7 +183,6 @@ TOOLTIPS = {
                      "even at full size."],
     "dragon_egg": ["Set it down and wait: it hatches into a dragon",
                    "that bonds with whoever is closest."],
-    "ender_egg": ["Something stirs inside... perhaps it's hungry for chorus fruit?"],
     "dragon_scale": ["Shed now and then by a grown, tamed dragon,",
                      "and dropped by wild ones. Craft it into dragonscale armor."],
     "clockwork_scale": ["Shed by a tamed Clockwork dragon, and dropped by one",
@@ -212,7 +213,7 @@ def entity(predicate):
 
 
 ADVANCEMENTS = {
-    "root": (None, f"{NS}:shrinking_draught", "Wonder Realms", "Shrink to the size of a bug, sail the skies, and tame a dragon",
+    "root": (None, f"{NS}:shrinking_draught", "Dragons and Airships", "Shrink to the size of a bug, sail the skies, and tame a dragon",
              "task", {"joined": {"trigger": "minecraft:tick"}}),
 
     # Tiny Worlds
@@ -365,6 +366,9 @@ ADVANCEMENTS = {
 }
 
 # Advancements whose criteria must all be met, rather than any one of them.
+# Advancements kept out of sight until they're earned: how to hatch an Ender dragon is a secret.
+HIDDEN = {"hatch_ender_dragon"}
+
 ALL_REQUIRED = {"all_dragons", "wild_dragons", "overcloud_dragons", "nether_dragons", "end_dragons", "hybrid_dragons"}
 
 
@@ -376,6 +380,8 @@ def advancement(key, parent, icon, title, description, frame, criteria):
     }
     if frame != "task":
         display["frame"] = frame
+    if key in HIDDEN:
+        display["hidden"] = True
     if parent is None:
         display.update(background=f"{NS}:gui/advancements/backgrounds/sky", show_toast=False, announce_to_chat=False)
     if criteria is None:

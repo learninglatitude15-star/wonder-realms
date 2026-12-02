@@ -131,7 +131,6 @@ public class WonderRealmsClient implements ClientModInitializer {
 		}
 		Dragons.ARMOR_ITEMS.values().forEach(armor -> tips.put(armor, "dragon_armor"));
 		Dragons.EGG_ITEMS.values().forEach(egg -> tips.put(egg, "dragon_egg"));
-		tips.put(Items.DRAGON_EGG, "ender_egg"); // a hint: it hatches on chorus fruit
 		ItemTooltipCallback.EVENT.register((stack, context, flag, lines) -> {
 			String key = tips.get(stack.getItem());
 			if (key != null) {

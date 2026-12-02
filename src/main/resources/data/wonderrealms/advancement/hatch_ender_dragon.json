@@ -14,7 +14,8 @@
     "description": {
       "translate": "advancements.wonderrealms.hatch_ender_dragon.description"
     },
-    "frame": "challenge"
+    "frame": "challenge",
+    "hidden": true
   },
   "requirements": [
     [

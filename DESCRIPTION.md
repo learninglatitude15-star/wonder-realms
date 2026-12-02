@@ -1,10 +1,15 @@
 Shrink to the size of a bug, raise and ride elemental dragons, raid pillager outposts on floating sky islands, and rise through the storm into the Overcloud.
 
-# Wonder Realms
+# Dragons and Airships
+
+*(Formerly Wonder Realms.)*
 
 **Four adventures in one mod.** Drink a potion and explore your own world at insect size. Win a dragon egg, raise the hatchling, and fly it into battle. Discover islands floating high in the sky, where wild dragons nest and pillagers sail airships. Then rise through the storm into the Overcloud, a whole world above the sky. Each adventure stands on its own, and they connect: tiny trips lead to treasure, treasure leads to the sky, and the sky is where the dragons are.
 
 ## ✨ New in 2.2: Dragon Lords
+
+- **A new name:** the mod is now called **Dragons and Airships** (your worlds carry on exactly as before).
+- **The Ender dragon is a secret:** beat the game, and once the End Poem is over, the dragon has a message for you.
 
 - **Dragon breeding:** feed two of your grown dragons their favourite food and they lay an egg together.
 - **Ten hybrid dragons**, never found in the wild: the right two kinds now and then lay a hybrid's egg. **Steam, Obsidian, Typhoon, Plasma, Twilight, Geode, Galaxy, Wraith, Bramble and Nectar**, each with its own breath, gift and power: turn day to night, light up every ore through the rock, call down a meteor shower, drain your foes' souls... Sixty-nine kinds of dragon in all.
@@ -163,7 +168,7 @@ Love carving but don't want to shrink? Hold a **Pixel Chisel** and you can carve
 | 🍯 **Honey** | Honey: gums foes up so they can barely move, and fills beehives and bee nests to the brim | Its rider never goes hungry | Meat or honeycomb |
 | 🌈 **Rainbow** | A rainbow: dazzles foes, turns **sheep** a new colour without hurting them, and when you ride it, **repaints** wool, concrete, terracotta, glass and carpet | Villagers give its rider their best prices | Meat or flowers |
 | 💨 **Air** | Gusts: blow foes clean away, and blow out fires | Its rider is **invisible**, and once tamed it's **invisible too** (only its owner sees a faint ghost of it). The best climber | Meat or feathers |
-| 🟣 **Ender** | Ender fire: lifts targets off their feet | | Meat or chorus fruit |
+| 🟣 **Ender** | ??? | ??? | A secret |
 
 Fire breath never sets your blocks on fire, storm lightning won't burn your house down, and an Earth dragon only digs when you're riding it and aiming its breath.
 
@@ -300,7 +305,7 @@ The Shrink Ray doesn't work on it. Bring good armor, food and friends!
 
 ### The Ender Dragon
 
-Bring the End's **Dragon Egg** home and feed it **chorus fruit**. Every fruit is a chance that the egg finally hatches into your very own **Ender Dragon**, tamed to you. Feeding the egg also stops it from teleporting away.
+Your very own **Ender Dragon**? It can be done, but how is a secret. Beat the game, and stay to the end of the End Poem: the dragon has a message for you.
 
 ---
 
@@ -453,7 +458,7 @@ Every kind of sky island floats in the Overcloud too, more often than in the Ove
 
 ## 🏆 Advancements
 
-The **Wonder Realms** advancement tab tracks your adventures:
+The **Dragons and Airships** advancement tab tracks your adventures:
 
 - **Tiny Worlds:** Honey, I Shrunk Myself · Morning Dew · Small Business · Nine Pixels Make a Gem · Pixel Perfect · Giant Slayer · Honey, I Shrunk the Mobs · Tiny Terror · Sculptor · Beetle Rider · Dragonfly Rider · Leap of Faith
 - **Dragons:** Here Be Dragons · Hatchling · Dragon Tamer · Dragon Rider · Touch the Sky · Liberator · The Dragon Reborn · Knight of the Sky · Unbreakable · Here, Dragon! · Green Thumb · Room for Two · Dragon Collector · Packed for the Journey · Deep Dive · Shine Bright · Unleashed · Scale Collector · Scaled Up · The Elder Awakens · Dragonslayer · Heart of a Dragon · Ancient Armor · Elemental Edge · Tunnel Vision · Liquid Gold · Every Colour · Gone with the Wind · Wings of a Dragon
