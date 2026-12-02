@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:wyrm_crown"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.wyrmslayer.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.wyrmslayer.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:wyrm_awakened"
+}

@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "wonderrealms:steam_egg"
+        }
+      ]
+    }
+  ],
+  "random_sequence": "wonderrealms:blocks/steam_egg"
+}

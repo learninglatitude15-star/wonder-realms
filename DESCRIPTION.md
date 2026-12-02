@@ -4,6 +4,14 @@ Shrink to the size of a bug, raise and ride elemental dragons, raid pillager out
 
 **Four adventures in one mod.** Drink a potion and explore your own world at insect size. Win a dragon egg, raise the hatchling, and fly it into battle. Discover islands floating high in the sky, where wild dragons nest and pillagers sail airships. Then rise through the storm into the Overcloud, a whole world above the sky. Each adventure stands on its own, and they connect: tiny trips lead to treasure, treasure leads to the sky, and the sky is where the dragons are.
 
+## ✨ New in 2.2: Dragon Lords
+
+- **Dragon breeding:** feed two of your grown dragons their favourite food and they lay an egg together.
+- **Ten hybrid dragons**, never found in the wild: the right two kinds now and then lay a hybrid's egg. **Steam, Obsidian, Typhoon, Plasma, Twilight, Geode, Galaxy, Wraith, Bramble and Nectar**, each with its own breath, gift and power: turn day to night, light up every ore through the rock, call down a meteor shower, drain your foes' souls... Sixty-nine kinds of dragon in all.
+- **The Dragon Codex:** a book that fills itself in as you see, tame and ride each kind of dragon, with a portrait of each and where it lives, what it eats, and what its breath, gift and power do.
+- **Ruins of the Sky Kingdom:** a fallen palace of white stone and gold floating over the Overcloud, with a throne room, a haunted library, a roosting dragon, and the kingdom's treasures: the **Skyguard Blade** (lightning on every fourth blow) and the **Cloudstrider Boots** (no fall damage, drift down like a cloud).
+- **The Sky Wyrm:** follow the Wyrm Map to a **Storm Spire** and climb to its altar. A storm serpent thirty blocks long rises from the storm, the last foe of the Overcloud. Beat it for the **Wyrm Crown**: wild dragons treat whoever wears it as their leader.
+
 ## ✨ New in 2.1
 
 - **Sky villages are way bigger:** a whole island each, with a plaza, four roads, houses, a smithy, a library, farms, an animal pen, a lookout tower and a dock with an airship.

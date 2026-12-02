@@ -131,7 +131,7 @@ public final class DragonKinds {
 					return true;
 				}
 			}
-			case AURORA -> {
+			case AURORA, NECTAR -> {
 				if (friend && target.getHealth() < target.getMaxHealth()) {
 					target.heal(1.5F);
 					level.sendParticles(ParticleTypes.HAPPY_VILLAGER, target.getX(), target.getY() + target.getBbHeight(), target.getZ(), 2, 0.3, 0.2, 0.3, 0);

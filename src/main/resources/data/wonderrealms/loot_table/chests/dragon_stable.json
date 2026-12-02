@@ -243,6 +243,19 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "name": "wonderrealms:dragon_codex"
+        },
+        {
+          "type": "minecraft:empty",
+          "weight": 2
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
           "name": "wonderrealms:ember_egg"
         },
         {

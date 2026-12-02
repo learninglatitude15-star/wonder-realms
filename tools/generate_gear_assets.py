@@ -30,6 +30,8 @@ ITEMS = {
     "elder_scale": ("Elder Scale", lambda: art.scale_icon(SCALE_COLORS["elder_scale"])),
     "clockwork_scale": ("Clockwork Scale", lambda: art.scale_icon(SCALE_COLORS["clockwork_scale"])),
     "time_clock": ("Time Clock", art.time_clock_icon),
+    "dragon_codex": ("Dragon Codex", art.codex_icon),
+    "cloudstrider_boots": ("Cloudstrider Boots", art.cloudstrider_icon),
     "dragon_heart": ("Dragon Heart", art.heart_icon),
     "dragon_wings": ("Dragon Wings", art.wings_icon),
     **{f"dragonscale_{piece}": (f"Dragonscale {piece.capitalize()}", lambda piece=piece: art.dragonscale_icon(piece))
@@ -70,6 +72,8 @@ RECIPES = {
                            f"{NS}:dragon_wings"),
     # A clock set round with eight Clockwork dragon scales.
     "time_clock": shaped("equipment", ["SSS", "SCS", "SSS"], {"S": f"{NS}:clockwork_scale", "C": "minecraft:clock"}, f"{NS}:time_clock"),
+    # A book bound in a dragon's scale: it fills itself in as you meet dragons.
+    "dragon_codex": shapeless("misc", ["minecraft:book", f"{NS}:dragon_scale"], f"{NS}:dragon_codex"),
     # Two Elder Scales worked onto a netherite sword.
     "elder_blade": shaped("equipment", ["S", "S", "N"], {"S": f"{NS}:elder_scale", "N": "minecraft:netherite_sword"}, f"{NS}:elder_blade"),
     # Dragonscale armor takes the shapes of any other armor.
@@ -139,6 +143,15 @@ def main():
     dump(ASSETS / "items" / "elder_blade.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/elder_blade"}})
     lang[f"item.{NS}.elder_blade"] = "Elder Blade"
     dump(DATA / "tags" / "item" / "repairs_elder_blade.json", {"values": [f"{NS}:elder_scale"]})
+    # 2.2, the Sky Kingdom's gear: the Skyguard Blade (held like a sword) and the Cloudstrider Boots (worn).
+    write_image(ASSETS / "textures" / "item" / "skyguard_blade.png", art.skyguard_icon())
+    dump(ASSETS / "models" / "item" / "skyguard_blade.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/skyguard_blade"}})
+    dump(ASSETS / "items" / "skyguard_blade.json", {"model": {"type": "minecraft:model", "model": f"{NS}:item/skyguard_blade"}})
+    lang[f"item.{NS}.skyguard_blade"] = "Skyguard Blade"
+    dump(DATA / "tags" / "item" / "repairs_skyguard_blade.json", {"values": ["minecraft:gold_ingot"]})
+    write_image(ASSETS / "textures" / "entity" / "equipment" / "humanoid" / "cloudstrider.png", art.cloudstrider_worn())
+    dump(ASSETS / "equipment" / "cloudstrider.json", {"layers": {"humanoid": [{"texture": f"{NS}:cloudstrider"}]}})
+    dump(DATA / "tags" / "item" / "repairs_cloudstrider_boots.json", {"values": ["minecraft:phantom_membrane"]})
     lang_path.write_text(json.dumps(dict(sorted(lang.items())), indent=2) + "\n")
     print("Generated", len(ITEMS) + 1, "gear items and", len(RECIPES), "recipes")
 

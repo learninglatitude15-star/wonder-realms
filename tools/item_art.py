@@ -228,6 +228,108 @@ def time_clock_icon():
                                "l": mat((0xc8, 0x98, 0x40)), "c": mat((0xa8, 0x78, 0x30)), "G": mat((0x58, 0x9c, 0x88))}, overlay="k")
 
 
+CODEX = [
+    "................",
+    "..BBBBBBBBBBB...",
+    ".BSSSSSSSSSSSB..",
+    ".BSSSSSSSSSSSBP.",
+    ".BSSSSGGGSSSSBP.",
+    ".BSSSGGEGGSSSBP.",
+    ".BSSSGEEEGSSSBP.",
+    ".BSSSGGEGGSSSBP.",
+    ".BSSSSGGGSSSSBP.",
+    ".BSSSSSSSSSSSBP.",
+    ".BSSSSSSSSSSSBP.",
+    ".BSSSSSSSSSSSBP.",
+    ".BSSSSSSSSSSSBP.",
+    "..BBBBBBBBBBBPP.",
+    "...PPPPPPPPPPP..",
+    "................",
+]
+
+
+def codex_icon():
+    """The Dragon Codex: a book bound in teal dragon scales, a gold medallion with a red eye on the cover."""
+    return sprite(CODEX, {"B": mat((0x4a, 0x2a, 0x1a)), "S": mat((0x2a, 0xa8, 0x8a)), "G": mat((0xd8, 0xa8, 0x48)),
+                          "E": mat((0xd8, 0x2a, 0x2a)), "P": flat((0xf2, 0xe2, 0xc0))}, patterns={"S": scales_pattern})
+
+
+SKYGUARD = [
+    "................",
+    ".............WW.",
+    "............WBW.",
+    "...........WBW..",
+    "..........WBW...",
+    ".........WBW....",
+    "........WBW.....",
+    ".......WBW......",
+    "..G...WBW.......",
+    "...G.WBW........",
+    "....GBW.........",
+    ".....GG.........",
+    "....HGGG........",
+    "...H....G.......",
+    "..P.............",
+    "................",
+]
+
+
+def skyguard_icon():
+    """The Skyguard Blade: a white-silver blade with a sky-blue fuller, a gold guard and pommel, a blue grip."""
+    return sprite(SKYGUARD, {"W": mat((0xe8, 0xee, 0xf6), -0.55, 0.4), "B": mat((0x6a, 0xb8, 0xf0)), "G": mat((0xd8, 0xa8, 0x48)),
+                             "H": mat((0x2a, 0x4a, 0x8a)), "P": mat((0xe8, 0xb8, 0x50))})
+
+
+CLOUDSTRIDER = [
+    "................",
+    "................",
+    "................",
+    "...TTTT...TTTT..",
+    "...WWWW...WWWW..",
+    "..gWWWW..gWWWW..",
+    ".ggWWWW.ggWWWW..",
+    "..gWWWW..gWWWW..",
+    "...WWWW...WWWW..",
+    "...WWWW...WWWW..",
+    ".WWWWWW.WWWWWW..",
+    ".WWWWWW.WWWWWW..",
+    ".SSSSSS.SSSSSS..",
+    "................",
+    "................",
+    "................",
+]
+
+
+def cloudstrider_icon():
+    """Cloudstrider Boots: cloud-white, gold-cuffed, sky-blue soles, a little wing at each heel."""
+    return sprite(CLOUDSTRIDER, {"W": mat((0xf2, 0xf6, 0xfc), -0.45, 0.3), "T": mat((0xd8, 0xa8, 0x48)), "S": mat((0x6a, 0xb8, 0xf0)),
+                                 "g": mat((0xb8, 0xdc, 0xff))})
+
+
+def cloudstrider_worn():
+    """The boots as worn (the 64x32 humanoid layer, boots only): cloud-white over the feet, a gold cuff, sky-blue soles,
+    and a feathered wing on each ankle's outer side."""
+    white, gold, blue, wing = mat((0xf2, 0xf6, 0xfc), -0.45, 0.3), mat((0xd8, 0xa8, 0x48)), mat((0x6a, 0xb8, 0xf0)), mat((0xb8, 0xdc, 0xff))
+    img = blank(64, 32)
+    for y in range(32):
+        for x in range(16):
+            boot = y >= 27 or (8 <= x < 12 and 16 <= y < 20)
+            if not boot:
+                continue
+            if 8 <= x < 12 and y < 20:
+                c = blue[3]  # the sole
+            elif y == 27:
+                c = gold[4] if x % 2 else gold[3]
+            elif y == 31:
+                c = blue[2]
+            elif (x < 4 or 8 <= x < 12) and y in (28, 29) and (x % 4) in (1, 2, 3):
+                c = wing[5 if y == 28 else 3]  # the ankle wings, on the outer sides
+            else:
+                c = white[4 if (x + y) % 3 else 3]
+            img[y][x] = (*c, 255)
+    return img
+
+
 WINGS = [
     "................",
     "..BBB......BBB..",

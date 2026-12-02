@@ -1,0 +1,7 @@
+{
+  "parent": "minecraft:block/dragon_egg",
+  "textures": {
+    "all": "wonderrealms:block/typhoon_egg_3",
+    "particle": "wonderrealms:block/typhoon_egg_3"
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "wonderrealms:storm_spire",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 40,
+    "separation": 16,
+    "salt": 1843325471,
+    "exclusion_zone": {
+      "other_set": "wonderrealms:overcloud_villages",
+      "chunk_count": 5
+    }
+  }
+}

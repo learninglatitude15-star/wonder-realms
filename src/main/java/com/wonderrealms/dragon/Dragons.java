@@ -192,6 +192,15 @@ public final class Dragons {
 					case NIMBUS -> MapColor.COLOR_GRAY;
 					case GOLD -> MapColor.GOLD;
 					case PEARL -> MapColor.SNOW;
+					case STEAM -> MapColor.WOOL;
+					case OBSIDIAN -> MapColor.COLOR_BLACK;
+					case TYPHOON -> MapColor.COLOR_BLUE;
+					case PLASMA -> MapColor.COLOR_MAGENTA;
+					case TWILIGHT -> MapColor.COLOR_ORANGE;
+					case GALAXY -> MapColor.COLOR_BLUE;
+					case WRAITH -> MapColor.COLOR_CYAN;
+					case BRAMBLE -> MapColor.COLOR_GREEN;
+					case NECTAR -> MapColor.COLOR_PINK;
 					default -> MapColor.COLOR_PURPLE;
 				})
 				.strength(3F, 9F)

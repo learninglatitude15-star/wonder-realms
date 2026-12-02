@@ -1,0 +1,18 @@
+{
+  "structures": [
+    {
+      "structure": "wonderrealms:sky_ruins",
+      "weight": 1
+    }
+  ],
+  "placement": {
+    "type": "minecraft:random_spread",
+    "spacing": 36,
+    "separation": 14,
+    "salt": 2120511979,
+    "exclusion_zone": {
+      "other_set": "wonderrealms:overcloud_villages",
+      "chunk_count": 7
+    }
+  }
+}

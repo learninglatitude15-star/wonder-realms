@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:book",
+    "wonderrealms:dragon_scale"
+  ],
+  "result": {
+    "id": "wonderrealms:dragon_codex",
+    "count": 1
+  }
+}

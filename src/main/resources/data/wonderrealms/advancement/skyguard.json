@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "blade": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "wonderrealms:skyguard_blade"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:skyguard_blade"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.skyguard.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.skyguard.description"
+    }
+  },
+  "requirements": [
+    [
+      "blade"
+    ]
+  ],
+  "parent": "wonderrealms:lost_kingdom"
+}

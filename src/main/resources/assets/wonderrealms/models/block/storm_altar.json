@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/cube_bottom_top",
+  "textures": {
+    "top": "wonderrealms:block/storm_altar_top",
+    "side": "wonderrealms:block/storm_altar_side",
+    "bottom": "wonderrealms:block/storm_altar_side_dormant"
+  }
+}

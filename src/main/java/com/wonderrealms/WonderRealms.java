@@ -19,6 +19,9 @@ public class WonderRealms implements ModInitializer {
 	public void onInitialize() {
 		TinyWorlds.init();
 		com.wonderrealms.dragon.Dragons.init();
+		com.wonderrealms.dragon.DragonCodex.init();
+		com.wonderrealms.sky.KingdomGear.init();
+		com.wonderrealms.wyrm.SkyWyrms.init();
 		com.wonderrealms.miner.PixelMiners.init();
 		com.wonderrealms.beetle.Beetles.init();
 		com.wonderrealms.dragonfly.Dragonflies.init();

@@ -21,9 +21,12 @@ public final class SkyVillagePiece extends StructurePiece {
 	private final int reach;
 	private final long seed;
 	private final boolean overcloud;
+	/** Since 2.2: the ruins of the Sky Kingdom, rather than a village. */
+	private final boolean ruins;
 
-	SkyVillagePiece(BlockPos center, int radius, int reach, long seed, boolean overcloud) {
-		super(SkyVillages.PIECE, 0, box(center, reach));
+	SkyVillagePiece(BlockPos center, int radius, int reach, long seed, boolean overcloud, boolean ruins) {
+		super(SkyVillages.PIECE, 0, box(center, reach, ruins ? SkyVillageStructure.RUINS_UP : SkyVillageStructure.UP));
+		this.ruins = ruins;
 		this.center = center;
 		this.radius = radius;
 		this.reach = reach;
@@ -38,12 +41,17 @@ public final class SkyVillagePiece extends StructurePiece {
 		this.reach = tag.getIntOr("reach", this.radius + 18);
 		this.seed = tag.getLongOr("seed", 0L);
 		this.overcloud = tag.getBooleanOr("overcloud", false);
+		this.ruins = tag.getBooleanOr("ruins", false);
 	}
 
 	/** Everything a village's plan can touch: its island, the drifting islets round it, and its tallest roof. */
 	static BoundingBox box(BlockPos center, int reach) {
+		return box(center, reach, SkyVillageStructure.UP);
+	}
+
+	static BoundingBox box(BlockPos center, int reach, int up) {
 		return new BoundingBox(center.getX() - reach, center.getY() - SkyVillageStructure.DOWN, center.getZ() - reach,
-			center.getX() + reach, center.getY() + SkyVillageStructure.UP, center.getZ() + reach);
+			center.getX() + reach, center.getY() + up, center.getZ() + reach);
 	}
 
 	@Override
@@ -55,11 +63,13 @@ public final class SkyVillagePiece extends StructurePiece {
 		tag.putInt("reach", this.reach);
 		tag.putLong("seed", this.seed);
 		tag.putBoolean("overcloud", this.overcloud);
+		tag.putBoolean("ruins", this.ruins);
 	}
 
 	@Override
 	public void postProcess(WorldGenLevel level, StructureManager structureManager, ChunkGenerator generator, RandomSource random,
 			BoundingBox chunkBox, ChunkPos chunkPos, BlockPos pivot) {
-		SkyVillagePlan.of(this.center, this.radius, this.reach, this.seed, this.overcloud).apply(level, chunkBox);
+		(this.ruins ? SkyRuinsPlan.of(this.center, this.radius, this.reach, this.seed)
+			: SkyVillagePlan.of(this.center, this.radius, this.reach, this.seed, this.overcloud)).apply(level, chunkBox);
 	}
 }

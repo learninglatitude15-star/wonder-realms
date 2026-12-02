@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:verdant_egg"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.proud_parents.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.proud_parents.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:tame_dragon"
+}

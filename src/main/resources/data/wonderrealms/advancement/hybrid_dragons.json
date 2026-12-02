@@ -1,0 +1,169 @@
+{
+  "criteria": {
+    "steam": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:steam_dragon"
+          }
+        }
+      }
+    },
+    "obsidian": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:obsidian_dragon"
+          }
+        }
+      }
+    },
+    "typhoon": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:typhoon_dragon"
+          }
+        }
+      }
+    },
+    "plasma": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:plasma_dragon"
+          }
+        }
+      }
+    },
+    "twilight": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:twilight_dragon"
+          }
+        }
+      }
+    },
+    "geode": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:geode_dragon"
+          }
+        }
+      }
+    },
+    "galaxy": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:galaxy_dragon"
+          }
+        }
+      }
+    },
+    "wraith": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:wraith_dragon"
+          }
+        }
+      }
+    },
+    "bramble": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:bramble_dragon"
+          }
+        }
+      }
+    },
+    "nectar": {
+      "trigger": "minecraft:tame_animal",
+      "conditions": {
+        "entity": {
+          "type": "minecraft:entity_properties",
+          "entity": "this",
+          "predicate": {
+            "minecraft:entity_type": "wonderrealms:nectar_dragon"
+          }
+        }
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:galaxy_egg"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.hybrid_dragons.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.hybrid_dragons.description"
+    },
+    "frame": "challenge"
+  },
+  "requirements": [
+    [
+      "steam"
+    ],
+    [
+      "obsidian"
+    ],
+    [
+      "typhoon"
+    ],
+    [
+      "plasma"
+    ],
+    [
+      "twilight"
+    ],
+    [
+      "geode"
+    ],
+    [
+      "galaxy"
+    ],
+    [
+      "wraith"
+    ],
+    [
+      "bramble"
+    ],
+    [
+      "nectar"
+    ]
+  ],
+  "parent": "wonderrealms:hybrid_hatched"
+}

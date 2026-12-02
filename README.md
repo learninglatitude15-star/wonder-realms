@@ -10,6 +10,20 @@ A Fabric mod for Minecraft 26.3 (needs Fabric API and GeckoLib 5.5.6 or newer) w
 - **The Overcloud**: rise through the storm into a new world above the sky, where floating continents drift over an
   endless sea of clouds.
 
+## What's new in 2.2
+
+- **Dragon breeding**: feed two of your grown dragons their favourite food and they lay an egg together.
+- **Ten hybrid dragons**, bred and never found wild: the right two kinds now and then lay a hybrid's egg. Steam
+  (Ember + Frost), Obsidian (Ember + Tide), Typhoon (Storm + Tide), Plasma (Storm + Ember), Twilight (Sun + Moon, turns
+  day to night), Geode (Crystal + Earth, lights up every ore through the rock), Galaxy (Star + Void), Wraith (Shadow +
+  Soul), Bramble (Verdant + Venom) and Nectar (Honey + Blossom). Sixty-nine kinds in all.
+- **The Dragon Codex**: a book (a book and a dragon scale) that fills itself in as you see, tame and ride each kind:
+  where it lives, what it eats, and what its breath, gift and power do.
+- **Ruins of the Sky Kingdom** over the Overcloud: a fallen palace of white stone and gold, with the Skyguard Blade,
+  the Cloudstrider Boots, and the Wyrm Map in its throne room.
+- **The Sky Wyrm**: the Overcloud's final boss, a storm serpent coiled round a Storm Spire. Beat it for the **Wyrm
+  Crown**, and wild dragons treat you as their leader. See [the changelog](UPDATE-2.2.0.md).
+
 ## What's new in 2.1
 
 - **Sky villages are way bigger**: a whole island each, about a hundred blocks across, with a plaza, four roads,
@@ -484,9 +498,11 @@ python3 tools/generate_dragon_assets.py
 python3 tools/generate_beetle_assets.py
 python3 tools/generate_dragonfly_assets.py
 python3 tools/generate_creature_assets.py
+python3 tools/generate_wyrm_assets.py
 python3 tools/generate_gear_assets.py
 python3 tools/generate_overcloud.py
 python3 tools/generate_data.py
+python3 tools/generate_codex.py
 ```
 
 The painting itself lives in `tools/dragon_skins.py`, `tools/creature_skins.py` and `tools/item_art.py`, on top of

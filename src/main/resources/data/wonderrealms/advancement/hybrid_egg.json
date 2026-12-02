@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:steam_egg"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.hybrid_egg.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.hybrid_egg.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:proud_parents"
+}

@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:plasma_egg"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.hybrid_hatched.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.hybrid_hatched.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:hybrid_egg"
+}

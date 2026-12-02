@@ -51,6 +51,7 @@ public class WonderRealmsClient implements ClientModInitializer {
 
 	@Override
 	public void onInitializeClient() {
+		com.wonderrealms.dragon.DragonCodex.opener = hand -> net.minecraft.client.Minecraft.getInstance().gui.setScreen(new DragonCodexScreen(hand));
 		for (DragonElement element : DragonElement.values()) {
 			EntityRendererRegistry.register(Dragons.TYPES.get(element), context -> new DragonRenderer(context, element.id));
 		}
@@ -65,6 +66,9 @@ public class WonderRealmsClient implements ClientModInitializer {
 		EntityRendererRegistry.register(Beetles.TYPE, BeetleRenderer::new);
 		EntityRendererRegistry.register(Airships.TYPE, AirshipRenderer::new);
 		EntityRendererRegistry.register(Airships.CANNONBALL, ThrownItemRenderer::new);
+		EntityRendererRegistry.register(com.wonderrealms.wyrm.SkyWyrms.WYRM, SkyWyrmRenderer.Head::new);
+		EntityRendererRegistry.register(com.wonderrealms.wyrm.SkyWyrms.SEGMENT, SkyWyrmRenderer.Segment::new);
+		EntityRendererRegistry.register(com.wonderrealms.wyrm.SkyWyrms.STORM_ORB, context -> new ThrownItemRenderer<>(context, 2.5F, true));
 		BlockEntityRenderers.register(PixelMining.BLOCK_ENTITY, context -> new PixelatedBlockRenderer());
 
 		ClientTickEvents.END_CLIENT_TICK.register(mc -> {
@@ -111,6 +115,12 @@ public class WonderRealmsClient implements ClientModInitializer {
 		tips.put(Dragons.DRAGON_SCALE, "dragon_scale");
 		tips.put(Dragons.CLOCKWORK_SCALE, "clockwork_scale");
 		tips.put(Dragons.TIME_CLOCK, "time_clock");
+		tips.put(com.wonderrealms.dragon.DragonCodex.CODEX, "dragon_codex");
+		tips.put(com.wonderrealms.wyrm.SkyWyrms.WYRM_CROWN, "wyrm_crown");
+		tips.put(com.wonderrealms.wyrm.SkyWyrms.WYRM_SCALE, "wyrm_scale");
+		tips.put(com.wonderrealms.wyrm.SkyWyrms.ALTAR_ITEM, "storm_altar");
+		tips.put(com.wonderrealms.sky.KingdomGear.SKYGUARD_BLADE, "skyguard_blade");
+		tips.put(com.wonderrealms.sky.KingdomGear.CLOUDSTRIDER_BOOTS, "cloudstrider_boots");
 		tips.put(Dragons.ELDER_SCALE, "elder_scale");
 		tips.put(Dragons.DRAGON_HEART, "dragon_heart");
 		tips.put(Dragons.ELDER_BLADE, "elder_blade");

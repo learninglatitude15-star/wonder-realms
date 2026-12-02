@@ -92,6 +92,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.ColorCollection;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.entity.animal.sheep.Sheep;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.CandleBlock;
 import net.minecraft.world.level.block.ConcretePowderBlock;
@@ -588,6 +589,7 @@ public class DragonEntity extends TamableAnimal implements GeoEntity, HasCustomI
 		this.goalSelector.addGoal(1, new FloatGoal(this));
 		this.goalSelector.addGoal(2, new SitWhenOrderedToGoal(this));
 		this.goalSelector.addGoal(3, new DragonBreathGoal(this));
+		this.goalSelector.addGoal(3, new DragonMateGoal(this));
 		this.goalSelector.addGoal(4, new MeleeAttackGoal(this, 1.2, true));
 		this.goalSelector.addGoal(5, new FollowOwnerGoal(this, 1.1, 10F, 3F));
 		this.goalSelector.addGoal(7, new WaterAvoidingRandomStrollGoal(this, 0.8));
@@ -602,6 +604,7 @@ public class DragonEntity extends TamableAnimal implements GeoEntity, HasCustomI
 		this.targetSelector.addGoal(4, new NearestAttackableTargetGoal<>(this, Player.class, 20, true, false,
 			(target, level) -> !this.isTame() && this.isGrown() && !this.isFreed() && !this.stabled
 				&& !(target.getVehicle() instanceof DragonEntity mount && mount.disguise() == this.element) // one of us, surely
+				&& (this instanceof ElderDragonEntity || !com.wonderrealms.wyrm.SkyWyrms.wearsCrown(target)) // our leader
 				&& (this.home != null || level.dimension() != Level.OVERWORLD)
 				&& this.distanceToSqr(target) < (this.isRaiderMounted() ? RAIDER_SIGHT * RAIDER_SIGHT : TERRITORY * TERRITORY)));
 	}
@@ -645,6 +648,17 @@ public class DragonEntity extends TamableAnimal implements GeoEntity, HasCustomI
 		}
 		if (!this.isGrown() && this.tickCount % 20 == 0) {
 			this.setGrowth(this.growth() + 20F / GROW_TICKS);
+		}
+		// Since 2.2: two tamed dragons in love lay an egg together once they're close.
+		if (this.isInLove() && this.tickCount % 10 == 0) {
+			if (this.tickCount % 20 == 0) {
+				level.sendParticles(ParticleTypes.HEART, this.getX(), this.getY() + this.getBbHeight() + 0.3, this.getZ(), 1,
+					this.getBbWidth() * 0.3, 0.2, this.getBbWidth() * 0.3, 0);
+			}
+			DragonEntity mate = this.findMate(8);
+			if (mate != null && this.closeEnoughToMate(mate)) {
+				this.spawnChildFromBreeding(level, mate);
+			}
 		}
 		// A tamed, grown dragon lays an egg every couple of days.
 		if (this.isTame() && this.isGrown() && --this.eggTimer <= 0) {
@@ -828,7 +842,8 @@ public class DragonEntity extends TamableAnimal implements GeoEntity, HasCustomI
 			if (server) {
 				stack.consume(1, player);
 				// Hatchlings, freed dragons and stabled ones take to you quickly; a wild adult takes patience.
-				int odds = this.captive || this.stabled || !this.isGrown() ? EASY_TAME_ODDS : ADULT_TAME_ODDS;
+				int odds = this.captive || this.stabled || !this.isGrown() || com.wonderrealms.wyrm.SkyWyrms.wearsCrown(player) ? EASY_TAME_ODDS
+					: ADULT_TAME_ODDS;
 				if (this.random.nextInt(odds) == 0) {
 					if (this.captive && player instanceof ServerPlayer serverPlayer) {
 						WonderAdvancements.award(serverPlayer, "liberate_dragon");
@@ -895,6 +910,20 @@ public class DragonEntity extends TamableAnimal implements GeoEntity, HasCustomI
 				this.setGrowth(this.growth() + FOOD_GROWTH);
 				this.level().broadcastEntityEvent(this, (byte) 7);
 				this.playSound(SoundEvents.GENERIC_EAT.value(), 1F, 0.8F);
+			}
+			return InteractionResult.SUCCESS;
+		}
+		// Since 2.2: fed its favourite food when it's grown and well, a dragon is ready to find a mate.
+		if (this.isFood(stack) && this.isGrown()) {
+			if (server) {
+				if (this.getAge() != 0) {
+					player.sendOverlayMessage(Component.translatable("message.wonderrealms.dragon_resting").withStyle(ChatFormatting.YELLOW));
+				} else if (this.canFallInLove()) {
+					stack.consume(1, player);
+					this.setInLove(player);
+					this.playSound(SoundEvents.GENERIC_EAT.value(), 1F, 0.8F);
+					player.sendOverlayMessage(Component.translatable("message.wonderrealms.dragon_in_love").withStyle(ChatFormatting.LIGHT_PURPLE));
+				}
 			}
 			return InteractionResult.SUCCESS;
 		}
@@ -1021,9 +1050,62 @@ public class DragonEntity extends TamableAnimal implements GeoEntity, HasCustomI
 		return null; // dragons come from eggs
 	}
 
+	/** Since 2.2: two tamed, grown dragons, both fed and in love, can lay an egg together. */
 	@Override
 	public boolean canMate(net.minecraft.world.entity.animal.Animal other) {
-		return false;
+		return other != this && other instanceof DragonEntity partner && this.isTame() && partner.isTame() && this.isGrown() && partner.isGrown()
+			&& this.isInLove() && partner.isInLove();
+	}
+
+	/** The nearest dragon this one could mate with, within {@code range}, or null. */
+	DragonEntity findMate(double range) {
+		DragonEntity best = null;
+		double bestDistance = Double.MAX_VALUE;
+		for (DragonEntity other : this.level().getEntitiesOfClass(DragonEntity.class, this.getBoundingBox().inflate(range), this::canMate)) {
+			double distance = this.distanceToSqr(other);
+			if (distance < bestDistance) {
+				best = other;
+				bestDistance = distance;
+			}
+		}
+		return best;
+	}
+
+	/** Near enough to lay an egg together: big as they are, they needn't quite touch. */
+	boolean closeEnoughToMate(DragonEntity other) {
+		double reach = (this.getBbWidth() + other.getBbWidth()) * 0.5 + 2.5;
+		return this.distanceToSqr(other) < reach * reach;
+	}
+
+	/**
+	 * Since 2.2: the pair lay an egg between them (they never bear live young). A pair of different kinds lays one parent's
+	 * egg or the other's, and the right pairs now and then a hybrid's: see {@link HybridDragons#offspring}.
+	 */
+	@Override
+	public void spawnChildFromBreeding(ServerLevel level, net.minecraft.world.entity.animal.Animal partner) {
+		if (!(partner instanceof DragonEntity mate)) {
+			return;
+		}
+		DragonElement kind = HybridDragons.offspring(this.element, mate.element, this.random);
+		Vec3 at = this.position().add(mate.position()).scale(0.5);
+		ItemEntity egg = new ItemEntity(level, at.x, at.y + 0.5, at.z, Dragons.eggOf(kind));
+		egg.setDefaultPickUpDelay();
+		level.addFreshEntity(egg);
+		level.sendParticles(ParticleTypes.HEART, at.x, at.y + 2, at.z, 12, 1.2, 0.6, 1.2, 0);
+		if (kind.isHybrid()) {
+			level.sendParticles(ParticleTypes.TOTEM_OF_UNDYING, at.x, at.y + 1, at.z, 50, 1, 1, 1, 0.3);
+		}
+		this.playSound(SoundEvents.TURTLE_LAY_EGG, 1.2F, 0.7F);
+		ServerPlayer parent = this.getLoveCause() != null ? this.getLoveCause() : mate.getLoveCause();
+		this.finalizeSpawnChildFromBreeding(level, mate, null);
+		if (parent != null) {
+			WonderAdvancements.award(parent, "proud_parents");
+			if (kind.isHybrid()) {
+				WonderAdvancements.award(parent, "hybrid_egg");
+			}
+			parent.sendOverlayMessage(Component.translatable(kind.isHybrid() ? "message.wonderrealms.hybrid_egg" : "message.wonderrealms.egg_laid",
+				Dragons.TYPES.get(kind).getDescription()).withStyle(kind.isHybrid() ? ChatFormatting.LIGHT_PURPLE : ChatFormatting.GOLD));
+		}
 	}
 
 	// ---- Riding ---------------------------------------------------------------------------------------------

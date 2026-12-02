@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:storm_altar"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.wyrm_awakened.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.wyrm_awakened.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:lost_kingdom"
+}

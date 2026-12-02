@@ -1,0 +1,24 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:dragon_codex"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.first_page.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.first_page.description"
+    }
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:tame_dragon"
+}

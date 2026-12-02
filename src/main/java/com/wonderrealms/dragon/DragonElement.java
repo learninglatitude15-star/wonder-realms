@@ -156,7 +156,31 @@ public enum DragonElement {
 	/** A whirr of cogs that slows foes. Time runs fast for its rider. Time Stop. Eats copper. */
 	CLOCKWORK("clockwork", "Clockwork Dragon", "Clockwork Egg", new DustParticleOptions(0xD8A848, 1.2F), SoundEvents.COMPARATOR_CLICK, 0),
 	/** A song that sets foes dancing. Its music heals its rider. Dance Party. Eats cookies or melon. */
-	MELODY("melody", "Melody Dragon", "Melody Egg", ParticleTypes.NOTE, SoundEvents.NOTE_BLOCK_HARP.value(), 0);
+	MELODY("melody", "Melody Dragon", "Melody Egg", ParticleTypes.NOTE, SoundEvents.NOTE_BLOCK_HARP.value(), 0),
+
+	// Since 2.2: hybrids, never found wild. Two tamed dragons of the right kinds sometimes lay one's egg (see HybridDragons).
+	/** Ember + Frost. Scalding steam that blinds. Its rider can't burn or freeze. Steam Cloud. */
+	STEAM("steam", "Steam Dragon", "Steam Egg", ParticleTypes.WHITE_SMOKE, SoundEvents.FIRE_EXTINGUISH, 2),
+	/** Ember + Tide. Molten glass that burns and slows. Its rider is hard as obsidian. Obsidian Skin. */
+	OBSIDIAN("obsidian", "Obsidian Dragon", "Obsidian Egg", new DustColorTransitionOptions(0xFF7A1C, 0x5A2A8A, 1.4F), SoundEvents.LAVA_EXTINGUISH, 5),
+	/** Storm + Tide. Driving rain that bowls foes over. Its rider swims like a dolphin. Waterspout. */
+	TYPHOON("typhoon", "Typhoon Dragon", "Typhoon Egg", ParticleTypes.SPLASH, SoundEvents.TRIDENT_RIPTIDE_1.value(), 0),
+	/** Storm + Ember. Plasma that burns and shocks. Its rider's blows burn. Plasma Nova. */
+	PLASMA("plasma", "Plasma Dragon", "Plasma Egg", new DustColorTransitionOptions(0x9CF8FF, 0xFF70E0, 1.4F), SoundEvents.FIRECHARGE_USE, 9),
+	/** Sun + Moon. Dusk light that dazzles and burns the undead. Golden hearts by day, night eyes by night. Day and Night. */
+	TWILIGHT("twilight", "Twilight Dragon", "Twilight Egg", new DustColorTransitionOptions(0xFFB040, 0x5A3A9A, 1.5F), SoundEvents.BEACON_AMBIENT, 6),
+	/** Crystal + Earth. Crystal grit that makes foes glow. Its rider mines fast. Ore Sight. */
+	GEODE("geode", "Geode Dragon", "Geode Egg", new BlockParticleOption(ParticleTypes.BLOCK, Blocks.AMETHYST_BLOCK.defaultBlockState()),
+		SoundEvents.AMETHYST_BLOCK_BREAK, 5),
+	/** Star + Void. Starlight that draws foes in and lights them up. Its rider falls gently. Meteor Shower. */
+	GALAXY("galaxy", "Galaxy Dragon", "Galaxy Egg", new DustColorTransitionOptions(0x7A5CFF, 0xFFF4C0, 1.5F), SoundEvents.ENDER_EYE_LAUNCH, 8),
+	/** Shadow + Soul. Soul-chilling shadow that withers. Its rider heals with every blow. Soul Drain. */
+	WRAITH("wraith", "Wraith Dragon", "Wraith Egg", ParticleTypes.SOUL, SoundEvents.VEX_CHARGE, 3),
+	/** Verdant + Venom. Thorny spores that poison and root. Anything that hits its rider is pricked. Thorn Snare. */
+	BRAMBLE("bramble", "Bramble Dragon", "Bramble Egg", new BlockParticleOption(ParticleTypes.BLOCK, Blocks.SWEET_BERRY_BUSH.defaultBlockState()),
+		SoundEvents.SWEET_BERRY_BUSH_BREAK, 0),
+	/** Honey + Blossom. Sweet nectar that calms foes and heals friends. Its rider is soothed. Healing Bloom. */
+	NECTAR("nectar", "Nectar Dragon", "Nectar Egg", new DustParticleOptions(0xFFB8D8, 1.5F), SoundEvents.BEE_POLLINATE, 4);
 
 	/** Any flower, which is what a Rainbow dragon likes best. */
 	private static final TagKey<Item> FLOWERS = TagKey.create(Registries.ITEM, Identifier.withDefaultNamespace("flowers"));
@@ -174,6 +198,8 @@ public enum DragonElement {
 	public static final DragonElement[] END = {VOID, CHORUS, SHULKER, NEBULA};
 	/** Since 2.1, kinds found only guarding sky islands. */
 	public static final DragonElement[] SKY = {REDSTONE, CLOCKWORK, MELODY};
+	/** Since 2.2, the hybrids: bred, never found wild. */
+	public static final DragonElement[] HYBRIDS = {STEAM, OBSIDIAN, TYPHOON, PLASMA, TWILIGHT, GEODE, GALAXY, WRAITH, BRAMBLE, NECTAR};
 
 	public final String id;
 	public final String dragonName;
@@ -193,6 +219,10 @@ public enum DragonElement {
 	}
 
 	public boolean isFood(ItemStack stack) {
+		DragonElement[] parents = this.parents();
+		if (parents != null) {
+			return parents[0].isFood(stack) || parents[1].isFood(stack); // a hybrid eats what either parent eats
+		}
 		return stack.is(ItemTags.MEAT)
 			|| ((this == FROST || this == TIDE) && stack.is(ItemTags.FISHES))
 			|| (this == TIDE && stack.is(Items.DRIED_KELP))
@@ -253,16 +283,38 @@ public enum DragonElement {
 
 	/** Swims as fast as it flies, and breathes underwater: the Tide and Coral dragons. */
 	public boolean swims() {
-		return this == TIDE || this == CORAL || this == ABYSS;
+		return this == TIDE || this == CORAL || this == ABYSS || this == TYPHOON;
 	}
 
 	/** Can't burn: the Phoenix, and every dragon of the Nether. */
 	public boolean fireproof() {
 		return this == PHOENIX || this == MAGMA || this == CRIMSON || this == WARPED || this == SOUL || this == BASALT || this == BLAZE
-			|| this == GHAST;
+			|| this == GHAST || this == OBSIDIAN || this == PLASMA;
 	}
 
-	/** Since 2.1: the thirty in {@link MoreDragons}. */
+	/** Since 2.2: a hybrid's two parent kinds, or null for a kind that isn't one. */
+	public DragonElement[] parents() {
+		return switch (this) {
+			case STEAM -> new DragonElement[] {EMBER, FROST};
+			case OBSIDIAN -> new DragonElement[] {EMBER, TIDE};
+			case TYPHOON -> new DragonElement[] {STORM, TIDE};
+			case PLASMA -> new DragonElement[] {STORM, EMBER};
+			case TWILIGHT -> new DragonElement[] {SUN, MOON};
+			case GEODE -> new DragonElement[] {CRYSTAL, EARTH};
+			case GALAXY -> new DragonElement[] {STAR, VOID};
+			case WRAITH -> new DragonElement[] {SHADOW, SOUL};
+			case BRAMBLE -> new DragonElement[] {VERDANT, VENOM};
+			case NECTAR -> new DragonElement[] {HONEY, BLOSSOM};
+			default -> null;
+		};
+	}
+
+	/** Since 2.2: one of the hybrids, which hatch only from eggs two dragons lay together. */
+	public boolean isHybrid() {
+		return this.ordinal() > MELODY.ordinal();
+	}
+
+	/** Since 2.1: the thirty in {@link MoreDragons} (and since 2.2 the hybrids, in {@link HybridDragons}). */
 	public boolean isMore() {
 		return this.ordinal() > PEARL.ordinal();
 	}

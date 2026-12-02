@@ -1,0 +1,7 @@
+{
+  "type": "wonderrealms:storm_spire",
+  "biomes": "#wonderrealms:has_structure/storm_spire",
+  "step": "surface_structures",
+  "spawn_overrides": {},
+  "terrain_adaptation": "none"
+}

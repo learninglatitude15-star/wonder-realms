@@ -69,7 +69,7 @@ public final class MoreDragons {
 		return switch (element) {
 			case DRIPSTONE -> 1.3F;
 			case HAIL, TIGER -> 1.2F;
-			default -> 1F;
+			default -> HybridDragons.breathDamageScale(element);
 		};
 	}
 
@@ -185,8 +185,7 @@ public final class MoreDragons {
 					mob.setTarget(null);
 				}
 			}
-			default -> {
-			}
+			default -> HybridDragons.breathHit(dragon, level, target, dir);
 		}
 	}
 
@@ -234,8 +233,7 @@ public final class MoreDragons {
 				gift(rider, dragon, MobEffects.HASTE, 0);
 			}
 			case MELODY -> gift(rider, dragon, MobEffects.REGENERATION, 0);
-			default -> {
-			}
+			default -> HybridDragons.gift(dragon, level, rider);
 		}
 	}
 
@@ -255,7 +253,7 @@ public final class MoreDragons {
 			case CRIMSON -> type == EntityTypes.PIGLIN || type == EntityTypes.PIGLIN_BRUTE || type == EntityTypes.HOGLIN;
 			case GHAST -> type == EntityTypes.GHAST || type == EntityTypes.BLAZE;
 			case PHANTOM -> type == EntityTypes.PHANTOM;
-			default -> false;
+			default -> HybridDragons.ignores(mob, mount);
 		};
 	}
 
@@ -265,6 +263,7 @@ public final class MoreDragons {
 	 * spikes the attacker back, a Hail's chills it, a Prism's dazzles it.
 	 */
 	static void registerEvents() {
+		HybridDragons.registerEvents();
 		ServerLivingEntityEvents.AFTER_DAMAGE.register((victim, source, base, taken, blocked) -> {
 			if (blocked || taken <= 0F || !(victim.level() instanceof ServerLevel level)) {
 				return;
@@ -303,6 +302,10 @@ public final class MoreDragons {
 	// ---- Every tick -----------------------------------------------------------------------------------------
 
 	static void tick(DragonEntity dragon, ServerLevel level) {
+		if (dragon.element().isHybrid()) {
+			HybridDragons.tick(dragon, level);
+			return;
+		}
 		if (dragon.tickCount % 30 != 0) {
 			return;
 		}
@@ -620,8 +623,7 @@ public final class MoreDragons {
 				}
 				friends(dragon, friend -> friend.addEffect(new MobEffectInstance(MobEffects.REGENERATION, 160, 1), dragon));
 			}
-			default -> {
-			}
+			default -> HybridDragons.power(dragon, level, rider, foes);
 		}
 	}
 

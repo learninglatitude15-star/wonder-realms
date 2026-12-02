@@ -83,6 +83,9 @@ public class DragonEggBlock extends Block {
 			dragon.tame(nearest);
 			if (nearest instanceof ServerPlayer player) {
 				WonderAdvancements.award(player, "hatch_dragon");
+				if (this.element.isHybrid()) {
+					WonderAdvancements.award(player, "hybrid_hatched");
+				}
 			}
 		}
 		level.addFreshEntity(dragon);

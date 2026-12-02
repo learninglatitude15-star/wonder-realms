@@ -29,7 +29,11 @@ END_KINDS = ("void", "chorus", "shulker", "nebula")
 MORE_OVERCLOUD_KINDS = ("hail", "eclipse", "prism", "zephyr", "phantom")
 SKY_KINDS = ("redstone", "clockwork", "melody")
 MORE_KINDS = MORE_WILD_KINDS + NETHER_KINDS + END_KINDS + MORE_OVERCLOUD_KINDS + SKY_KINDS
-ALL_KINDS = DRAGON_KINDS + WILD_KINDS + OVERCLOUD_KINDS + MORE_KINDS
+# 2.2: where the Sky Kingdom's Wyrm Map leads (the Storm Spire).
+WYRM_MAP_TARGETS = [f"{NS}:storm_spire"]
+# 2.2: the hybrids, bred and never found wild.
+HYBRID_KINDS = ("steam", "obsidian", "typhoon", "plasma", "twilight", "geode", "galaxy", "wraith", "bramble", "nectar")
+ALL_KINDS = DRAGON_KINDS + WILD_KINDS + OVERCLOUD_KINDS + MORE_KINDS + HYBRID_KINDS
 DRAGONS = [f"{NS}:{element}_dragon" for element in ALL_KINDS]
 
 # --- Text ------------------------------------------------------------------------------------------------------
@@ -122,11 +126,34 @@ TEXT = {
     "power.wonderrealms.redstone": "Overload!",
     "power.wonderrealms.clockwork": "Time Stop!",
     "power.wonderrealms.melody": "Dance Party!",
+    "power.wonderrealms.steam": "Steam Cloud!",
+    "power.wonderrealms.obsidian": "Obsidian Skin!",
+    "power.wonderrealms.typhoon": "Waterspout!",
+    "power.wonderrealms.plasma": "Plasma Nova!",
+    "power.wonderrealms.twilight": "Day and Night!",
+    "power.wonderrealms.geode": "Ore Sight!",
+    "power.wonderrealms.galaxy": "Meteor Shower!",
+    "power.wonderrealms.wraith": "Soul Drain!",
+    "power.wonderrealms.bramble": "Thorn Snare!",
+    "power.wonderrealms.nectar": "Healing Bloom!",
+    "message.wonderrealms.wyrm_rises": "The storm breaks open, and the Sky Wyrm rises from it!",
+    "message.wonderrealms.wyrm_defeated": "The Sky Wyrm falls, and the storm round the spire goes quiet.",
+    "message.wonderrealms.altar_wakes": "The altar crackles back to life. The Wyrm will come again.",
+    "message.wonderrealms.dragon_in_love": "Your dragon is ready for a mate! Feed another of your grown dragons too.",
+    "message.wonderrealms.dragon_resting": "This dragon laid an egg not long ago. Let it rest a few minutes.",
+    "message.wonderrealms.egg_laid": "Your dragons laid an egg: %s!",
+    "message.wonderrealms.hybrid_egg": "A hybrid egg! It will hatch a %s!",
     "effect.wonderrealms.asleep": "Asleep",
     "effect.wonderrealms.bouncy": "Bouncy",
 }
 
 TOOLTIPS = {
+    "wyrm_crown": ["Won from the Sky Wyrm. Wild dragons take whoever wears it", "for their leader: they never attack, and tame as easily as hatchlings."],
+    "wyrm_scale": ["Shed by the Sky Wyrm. Use one on a dark Storm Altar", "to wake the Wyrm for another fight."],
+    "storm_altar": ["Atop every Storm Spire. While it's lit, the Sky Wyrm", "rises when anyone comes near."],
+    "skyguard_blade": ["Sword of the Sky Kingdom's guard. Every blow lifts", "the foe on the wind; one in four calls down lightning."],
+    "cloudstrider_boots": ["No fall can hurt you, you jump higher,", "and sneaking in the air, you drift down like a cloud."],
+    "dragon_codex": ["Carry it, and it notes every kind of dragon", "you see, tame and ride. Use it to read up on them."],
     "shrinking_draught": ["Shrinks you to a tenth of your size for five minutes.",
                           "Tiny, you climb walls, spot dewdrops and can carve single pixels."],
     "growth_draught": ["Brings you back to your full size."],
@@ -307,6 +334,29 @@ ADVANCEMENTS = {
                     "Tame every dragon of the End: Void, Chorus, Shulker and Nebula", "challenge",
                     {kind: {"trigger": "minecraft:tame_animal", "conditions": {"entity": entity({"minecraft:entity_type": f"{NS}:{kind}_dragon"})}}
                      for kind in END_KINDS}),
+    "proud_parents": ("tame_dragon", f"{NS}:verdant_egg", "Proud Parents",
+                      "Feed two of your grown dragons their favourite food, and watch them lay an egg together", "task", None),
+    "hybrid_egg": ("proud_parents", f"{NS}:steam_egg", "Something New",
+                   "Have two dragons of different kinds lay a hybrid's egg", "goal", None),
+    "hybrid_hatched": ("hybrid_egg", f"{NS}:plasma_egg", "Best of Both", "Hatch a hybrid dragon", "goal", None),
+    "hybrid_dragons": ("hybrid_hatched", f"{NS}:galaxy_egg", "Dragon Breeder",
+                       "Hatch or tame every hybrid: Steam, Obsidian, Typhoon, Plasma, Twilight, Geode, Galaxy, Wraith, Bramble and Nectar",
+                       "challenge",
+                       {kind: {"trigger": "minecraft:tame_animal", "conditions": {"entity": entity({"minecraft:entity_type": f"{NS}:{kind}_dragon"})}}
+                        for kind in HYBRID_KINDS}),
+    "lost_kingdom": ("overcloud", "minecraft:chiseled_quartz_block", "The Lost Kingdom", "Find the ruins of the Sky Kingdom, over the Overcloud",
+                     "goal", None),
+    "skyguard": ("lost_kingdom", f"{NS}:skyguard_blade", "Guard of the Sky", "Find the Skyguard Blade in the Sky Kingdom's ruins", "task",
+                 {"blade": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": f"{NS}:skyguard_blade"}]}}}),
+    "cloudstrider": ("lost_kingdom", f"{NS}:cloudstrider_boots", "Walking on Air", "Find the Cloudstrider Boots in the Sky Kingdom's ruins", "task",
+                     {"boots": {"trigger": "minecraft:inventory_changed", "conditions": {"items": [{"items": f"{NS}:cloudstrider_boots"}]}}}),
+    "wyrm_awakened": ("lost_kingdom", f"{NS}:storm_altar", "The Storm Wakes", "Stand before the Sky Wyrm on its Storm Spire", "goal", None),
+    "wyrmslayer": ("wyrm_awakened", f"{NS}:wyrm_crown", "Wyrmslayer", "Defeat the Sky Wyrm, the last foe of the Overcloud", "challenge", None),
+    "dragon_leader": ("wyrmslayer", f"{NS}:wyrm_scale", "Leader of Dragons", "Wear the Wyrm Crown: every wild dragon will follow your lead", "goal",
+                      None),
+    "first_page": ("tame_dragon", f"{NS}:dragon_codex", "Field Notes", "Fill in a page of the Dragon Codex by meeting a dragon", "task", None),
+    "dragon_scholar": ("first_page", "minecraft:enchanted_book", "Dragon Scholar",
+                       "Fill in every page of the Dragon Codex: see all sixty-nine kinds of dragon", "challenge", None),
     "time_lord": ("tame_dragon", f"{NS}:time_clock", "Time Lord", "Stop time itself, with a Clockwork dragon or a Time Clock", "goal", None),
     "master_of_disguise": ("dragon_power", f"{NS}:chameleon_egg", "Master of Disguise",
                            "Disguise a Chameleon dragon as a different kind of dragon", "task", None),
@@ -315,7 +365,7 @@ ADVANCEMENTS = {
 }
 
 # Advancements whose criteria must all be met, rather than any one of them.
-ALL_REQUIRED = {"all_dragons", "wild_dragons", "overcloud_dragons", "nether_dragons", "end_dragons"}
+ALL_REQUIRED = {"all_dragons", "wild_dragons", "overcloud_dragons", "nether_dragons", "end_dragons", "hybrid_dragons"}
 
 
 def advancement(key, parent, icon, title, description, frame, criteria):
@@ -418,7 +468,37 @@ LOOT = {
              item("glow_berries", 3, (2, 5)), item("melon_slice", 3, (2, 6)), item("snowball", 3, (2, 8)), item("blaze_powder", 2, (1, 3)),
              item(f"{NS}:dragon_scale", 4, (1, 3)), item(f"{NS}:iron_dragon_armor", 3), item(f"{NS}:golden_dragon_armor", 2),
              item(f"{NS}:dragon_whistle", 3)),
+        pool(1, item(f"{NS}:dragon_codex"), empty(2)),
         pool(1, *[item(f"{NS}:{kind}_egg") for kind in DRAGON_KINDS + WILD_KINDS if kind != "ender"], empty(100))),
+    # 2.2: the Sky Kingdom's ruins. Its chests: what was left behind, and in the throne room the last of the royal treasure,
+    # with the map to the Storm Spire.
+    "sky_ruins": chest("sky_ruins",
+        pool((3, 6),
+             item("gold_ingot", 12, (2, 6)), item("gold_nugget", 12, (4, 12)), item("emerald", 8, (2, 5)), item("quartz", 8, (4, 12)),
+             item("book", 6, enchant=True), item("golden_apple", 4), item("name_tag", 3), item("saddle", 3), item("diamond", 3, (1, 2)),
+             item("experience_bottle", 5, (2, 5)), item(f"{NS}:dragon_scale", 4, (1, 3)), item("golden_carrot", 5, (2, 5))),
+        pool(1, item(f"{NS}:skyguard_blade"), item(f"{NS}:cloudstrider_boots"), empty(6)),
+        pool(1, *[item(f"{NS}:{kind}_egg") for kind in OVERCLOUD_KINDS + MORE_OVERCLOUD_KINDS], empty(30))),
+    "sky_ruins_throne": chest("sky_ruins_throne",
+        pool(1, {"type": "minecraft:item", "name": "minecraft:filled_map", "modifier": [
+            {"type": "minecraft:exploration_map", "decoration": "minecraft:red_x", "destination": f"#{NS}:on_wyrm_maps",
+             "skip_existing_chunks": False, "zoom": 2, "search_radius": 80},
+            {"type": "minecraft:set_name", "name": {"translate": f"item.{NS}.wyrm_map", "color": "aqua"}, "target": "item_name"},
+            {"type": "minecraft:filtered", "item_filter": {"predicates": {"minecraft:map_id": {}}}, "on_fail": {"type": "minecraft:discard"}}]}),
+        pool((4, 7),
+             item("gold_block", 6, (1, 2)), item("diamond", 8, (2, 4)), item("emerald", 8, (3, 8)), item("golden_apple", 6, (1, 2)),
+             item("book", 8, enchant=True), item("gold_ingot", 10, (4, 9))),
+        pool(1, item(f"{NS}:skyguard_blade", 2), item(f"{NS}:cloudstrider_boots", 2), empty(1)),
+        pool(1, item("enchanted_golden_apple"), empty(3)),
+        pool(1, item(f"{NS}:dragon_heart"), empty(5))),
+    # The chest beside a Storm Spire's altar.
+    "storm_spire": chest("storm_spire",
+        pool((4, 7),
+             item("diamond", 8, (2, 5)), item("emerald", 8, (3, 8)), item("gold_ingot", 10, (4, 9)), item("book", 8, enchant=True),
+             item("experience_bottle", 8, (4, 8)), item("golden_apple", 5, (1, 3)), item("prismarine_crystals", 5, (4, 10)),
+             item("trident", 2, enchant=True), item(f"{NS}:dragon_scale", 6, (2, 5))),
+        pool(1, *[item(f"{NS}:{kind}_egg") for kind in ("storm", "hail", "phantom", "nimbus", "eclipse")], empty(6)),
+        pool(1, item(f"{NS}:storm_eye"), empty(2))),
     # The Elder Dragon's hoard in a Sky Citadel: the richest treasure in the sky.
     "sky_citadel": chest("sky_citadel",
         pool((5, 8),
@@ -486,6 +566,30 @@ def main():
         dump(DATA / "worldgen" / "structure_set" / f"{name}s.json", {
             "structures": [{"structure": f"{NS}:{name}", "weight": 1}],
             "placement": {"type": "minecraft:random_spread", "spacing": spacing, "separation": separation, "salt": salt}})
+
+    # 2.2: the Sky Kingdom's ruins float over every part of the Overcloud, rarer than its villages (the same structure type,
+    # building ruins instead). Its throne room's map leads to the nearest Storm Spire.
+    dump(DATA / "tags" / "worldgen" / "biome" / "has_structure" / "sky_ruins.json", {"values": overcloud_biomes})
+    dump(DATA / "worldgen" / "structure" / "sky_ruins.json", {
+        "type": f"{NS}:sky_village", "biomes": f"#{NS}:has_structure/sky_ruins", "step": "top_layer_modification",
+        "spawn_overrides": {}, "terrain_adaptation": "none", "overcloud": True, "ruins": True})
+    dump(DATA / "worldgen" / "structure_set" / "sky_ruins.json", {
+        "structures": [{"structure": f"{NS}:sky_ruins", "weight": 1}],
+        "placement": {"type": "minecraft:random_spread", "spacing": 36, "separation": 14, "salt": 2120511979,
+                      "exclusion_zone": {"other_set": f"{NS}:overcloud_villages", "chunk_count": 7}}})
+    dump(DATA / "tags" / "worldgen" / "structure" / "on_wyrm_maps.json", {"values": WYRM_MAP_TARGETS})
+    # 2.2: the Storm Spires, where the Sky Wyrm coils: on the Overcloud's peaks and stormy heights, wherever there's land.
+    dump(DATA / "tags" / "worldgen" / "biome" / "has_structure" / "storm_spire.json",
+         {"values": [f"{NS}:dragon_peaks", f"{NS}:storm_heights"]})
+    dump(DATA / "worldgen" / "structure" / "storm_spire.json", {
+        "type": f"{NS}:storm_spire", "biomes": f"#{NS}:has_structure/storm_spire", "step": "surface_structures",
+        "spawn_overrides": {}, "terrain_adaptation": "none"})
+    dump(DATA / "worldgen" / "structure_set" / "storm_spires.json", {
+        "structures": [{"structure": f"{NS}:storm_spire", "weight": 1}],
+        "placement": {"type": "minecraft:random_spread", "spacing": 40, "separation": 16, "salt": 1843325471,
+                      "exclusion_zone": {"other_set": f"{NS}:overcloud_villages", "chunk_count": 5}}})
+    TEXT[f"item.{NS}.wyrm_map"] = "Wyrm Map"
+    lang[f"item.{NS}.wyrm_map"] = "Wyrm Map"
 
     for kind in ("abyss", "glow", "dripstone"):
         dump(DATA / "worldgen" / "feature" / f"{kind}_lair.json", {"type": f"{NS}:{kind}_lair"})

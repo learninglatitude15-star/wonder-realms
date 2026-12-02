@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "lit=true": {
+      "model": "wonderrealms:block/storm_altar"
+    },
+    "lit=false": {
+      "model": "wonderrealms:block/storm_altar_dormant"
+    }
+  }
+}

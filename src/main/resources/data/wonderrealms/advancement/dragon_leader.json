@@ -1,0 +1,25 @@
+{
+  "criteria": {
+    "done": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:wyrm_scale"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.dragon_leader.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.dragon_leader.description"
+    },
+    "frame": "goal"
+  },
+  "requirements": [
+    [
+      "done"
+    ]
+  ],
+  "parent": "wonderrealms:wyrmslayer"
+}

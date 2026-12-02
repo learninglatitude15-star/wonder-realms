@@ -17,32 +17,37 @@ import net.minecraft.world.level.levelgen.structure.StructureType;
 public final class SkyVillageStructure extends Structure {
 	public static final MapCodec<SkyVillageStructure> CODEC = RecordCodecBuilder.mapCodec(instance -> instance.group(
 		settingsCodec(instance),
-		Codec.BOOL.optionalFieldOf("overcloud", false).forGetter(structure -> structure.overcloud)
+		Codec.BOOL.optionalFieldOf("overcloud", false).forGetter(structure -> structure.overcloud),
+		Codec.BOOL.optionalFieldOf("ruins", false).forGetter(structure -> structure.ruins)
 	).apply(instance, SkyVillageStructure::new));
 
 	/** How far below and above its ground a village's plan reaches: the underside's tip, and the tallest roof. */
 	static final int DOWN = 60, UP = 28;
+	/** Since 2.2 the same placement floats the Sky Kingdom's ruins, whose towers stand taller. */
+	static final int RUINS_UP = 34;
 	/** Keep the underside this far clear of whatever land lies below. */
 	private static final int CLEARANCE = 8;
 
 	private final boolean overcloud;
+	private final boolean ruins;
 
-	public SkyVillageStructure(StructureSettings settings, boolean overcloud) {
+	public SkyVillageStructure(StructureSettings settings, boolean overcloud, boolean ruins) {
 		super(settings);
 		this.overcloud = overcloud;
+		this.ruins = ruins;
 	}
 
 	@Override
 	protected Optional<GenerationStub> findGenerationPoint(GenerationContext context) {
 		WorldgenRandom random = context.random();
-		int radius = 44 + random.nextInt(7);
-		int reach = radius + 18;
+		int radius = this.ruins ? 34 + random.nextInt(5) : 44 + random.nextInt(7);
+		int reach = radius + (this.ruins ? 16 : 18);
 		int x = context.chunkPos().getMiddleBlockX();
 		int z = context.chunkPos().getMiddleBlockZ();
 		int maxY = context.heightAccessor().getMaxY();
 		// In the Overworld it floats where sky islands do, in sight of the ground; above the Overcloud, higher still.
 		int top = this.overcloud ? 250 + random.nextInt(18) : 186 + random.nextInt(28);
-		int highest = Math.min(this.overcloud ? 290 : 260, maxY - UP - 2);
+		int highest = Math.min(this.overcloud ? 290 : 260, maxY - (this.ruins ? RUINS_UP : UP) - 2);
 		// Rise clear of any mountain (or Overcloud continent) underneath: the underside is deepest in the middle.
 		for (int i = -3; i <= 3; i++) {
 			for (int j = -3; j <= 3; j++) {
@@ -61,7 +66,7 @@ public final class SkyVillageStructure extends Structure {
 		long seed = random.nextLong();
 		BlockPos center = new BlockPos(x, top, z);
 		return Optional.of(new GenerationStub(center,
-			builder -> builder.addPiece(new SkyVillagePiece(center, radius, reach, seed, this.overcloud))));
+			builder -> builder.addPiece(new SkyVillagePiece(center, radius, reach, seed, this.overcloud, this.ruins))));
 	}
 
 	@Override

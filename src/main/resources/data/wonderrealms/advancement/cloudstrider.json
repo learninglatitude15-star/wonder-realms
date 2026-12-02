@@ -1,0 +1,31 @@
+{
+  "criteria": {
+    "boots": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "wonderrealms:cloudstrider_boots"
+          }
+        ]
+      }
+    }
+  },
+  "display": {
+    "icon": {
+      "id": "wonderrealms:cloudstrider_boots"
+    },
+    "title": {
+      "translate": "advancements.wonderrealms.cloudstrider.title"
+    },
+    "description": {
+      "translate": "advancements.wonderrealms.cloudstrider.description"
+    }
+  },
+  "requirements": [
+    [
+      "boots"
+    ]
+  ],
+  "parent": "wonderrealms:lost_kingdom"
+}
